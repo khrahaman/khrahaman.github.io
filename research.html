@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Kazi Habibur Rahaman</title>
+  <meta name="description" content="Research by Kazi Habibur Rahaman on Federated Split Learning, non-IID data and differential privacy for distributed machine learning.">
+  <meta property="og:title" content="Research | Kazi Habibur Rahaman">
+  <meta property="og:description" content="Research by Kazi Habibur Rahaman on Federated Split Learning, non-IID data and differential privacy for distributed machine learning.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="nav-name" href="index.html">K. H. Rahaman</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro wrap">
+      <p class="crumb"><a href="index.html">Home</a> / Research</p>
+      <h1>Research</h1>
+      <p class="lede">
+        My research asks how to train one model across many uneven devices without collecting their data:
+        devices that differ in compute power, data that differs from client to client, and shared updates
+        that can leak private information.
+      </p>
+    </section>
+
+    <section class="block wrap" aria-labelledby="pub-h">
+      <h2 id="pub-h">Publication</h2>
+      <div class="block-body">
+        <article class="paper" id="fsl-paper">
+          <h3>Federated Split Learning: Distributed Local Training for Low Computational Unit Clients</h3>
+          <p class="venue">K. H. Rahaman, L. Ferdouse, Y. Liu. International Conference on Advances in Artificial Intelligence and Machine Learning (AAIML), IEEE, 2026.</p>
+          <p>
+            Federated Learning (FL) trains one shared model across many devices without collecting their data.
+            The catch is that every device has to train the whole model locally. Phones, sensors and other
+            low-capacity devices either slow every training round down or can't take part at all, and the
+            model loses whatever their data would have taught it.
+          </p>
+          <p>
+            Federated Split Learning (FSL) borrows the workload-offloading idea from Split Learning. Devices with
+            enough compute train the full model as usual. Low-capacity devices train only the first few layers
+            up to a cut layer, send the intermediate activations to a nearby edge server that runs the heavier
+            layers, and receive the gradients back. Every device's update is then aggregated into the global
+            model as in normal FL, so no device has to be upgraded and its raw data still never leaves it.
+          </p>
+          <ul class="results">
+            <li>Up to about <strong>58% less hardware usage</strong> and <strong>60% less execution time</strong> on edge devices.</li>
+            <li>No noticeable loss in model accuracy compared with standard FL.</li>
+            <li>Tested with LeNet, AlexNet and ResNet-18 on CIFAR-10, Fashion-MNIST and MNIST.</li>
+          </ul>
+          <figure class="shot">
+            <img src="images/fsl-workflow.png" width="1400" height="876" loading="lazy"
+                 alt="FSL workflow: the global server initializes and shares the model; each client checks whether it has high computational capacity. If yes it trains the whole model locally; if not it trains a portion and offloads the rest to the edge server. All clients send updates to the global server, which aggregates them.">
+            <figcaption>The FSL workflow. The left side is the usual FL loop; the right side is the local step that FSL changes.</figcaption>
+          </figure>
+          <p class="links">
+            <a href="https://ieeexplore.ieee.org/document/11498179">Read the paper on IEEE Xplore</a>
+            <a href="https://github.com/khrahaman/Federated-Split-Learning">View the code</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block wrap" aria-labelledby="thesis-h">
+      <h2 id="thesis-h">Thesis</h2>
+      <div class="block-body">
+        <article class="paper" id="thesis">
+          <h3>Efficient Federated Learning in Heterogeneous Networks with Synchronized Local Trainings While Ensuring Maximum Client Participation</h3>
+          <p class="venue">Master's thesis, Wilfrid Laurier University, 2026. Supervised by Dr. Lilatul Ferdouse.</p>
+          <p>
+            My thesis takes FSL further and tackles the three ways real FL networks are uneven: the devices
+            differ in compute power, their data differs from one another, and the updates they share can leak
+            private data.
+          </p>
+          <ul class="results">
+            <li><strong>Uneven devices:</strong> the FSL framework above, which lets low-capacity clients join compute-heavy FL tasks by offloading to an edge server.</li>
+            <li><strong>Uneven data:</strong> integrated existing optimization algorithms for non-IID client data into FSL with minimal changes, and built a large-scale heterogeneous test network to evaluate them.</li>
+            <li><strong>Privacy:</strong> designed <strong>Split-DP</strong>, a differential privacy mechanism for FSL with a formal privacy proof, and showed gradient inversion attacks that reconstruct client data succeed without it and fail with it.</li>
+            <li><strong>Theory:</strong> proved FSL's convergence properties.</li>
+          </ul>
+          <p class="links">
+            <a href="https://scholars.wlu.ca/etd/2897">Read the thesis</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block wrap" aria-labelledby="code-h">
+      <h2 id="code-h">Code</h2>
+      <div class="block-body">
+        <p>
+          The implementations behind this research (the FSL framework, the non-IID optimization experiments
+          and the gradient inversion attack) are written up with the rest of my work.
+        </p>
+        <p><a class="btn" href="projects.html#distributed-and-privacy-preserving-ml">See the technical projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>&copy; <span id="year">2026</span> Kazi Habibur Rahaman</p>
+    <p class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="https://github.com/khrahaman">GitHub</a>
+      <a href="https://www.linkedin.com/in/khrahaman">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
