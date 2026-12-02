@@ -8,7 +8,7 @@ Personal portfolio of Kazi Habibur Rahaman. Plain HTML, CSS and JavaScript, with
 |---|---|
 | `index.html` | Home page: intro, short research and project highlights, experience, skills, contact. |
 | `research.html` | Full research write-ups (the AAIML 2026 paper and the thesis). |
-| `projects.html` | All technical projects, grouped by area. |
+| `projects.html` | All projects, grouped by area: applied AI, web and backend, distributed ML, data engineering. |
 | `styles.css` | Colors, fonts and layout. Colors are the variables at the top. |
 | `script.js` | Footer year, plus pausing the animation for reduced-motion users. |
 | `favicon.svg` | Browser tab icon. |

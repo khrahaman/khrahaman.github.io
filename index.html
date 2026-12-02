@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kazi Habibur Rahaman | Machine Learning Engineer</title>
-  <meta name="description" content="Kazi Habibur Rahaman, machine learning engineer working on federated, split and privacy-preserving learning, LLM applications and speech and NLP pipelines. Master of Applied Computing, Wilfrid Laurier University.">
-  <meta property="og:title" content="Kazi Habibur Rahaman | Machine Learning Engineer">
-  <meta property="og:description" content="Kazi Habibur Rahaman, machine learning engineer working on federated, split and privacy-preserving learning, LLM applications and speech and NLP pipelines. Master of Applied Computing, Wilfrid Laurier University.">
+  <title>Kazi Habibur Rahaman | Software Engineer</title>
+  <meta name="description" content="Kazi Habibur Rahaman, software engineer building backend services, data pipelines and distributed ML systems in Python. Research published at IEEE AAIML 2026. Master of Applied Computing, Wilfrid Laurier University.">
+  <meta property="og:title" content="Kazi Habibur Rahaman | Software Engineer">
+  <meta property="og:description" content="Software engineer building backend services, data pipelines and distributed ML systems in Python. Research published at IEEE AAIML 2026.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,9 @@
       <a class="nav-name" href="index.html">K. H. Rahaman</a>
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="projects.html">Projects</a></li>
         <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="research.html">Research</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -34,12 +34,14 @@
     <!-- ============ HERO ============ -->
     <section class="hero wrap" id="top">
       <div class="hero-text">
+        <p class="eyebrow">Software Engineer</p>
         <h1>Kazi Habibur<br>Rahaman</h1>
         <p class="lede">
-          I'm a machine learning engineer who works on training models across many devices
-          without pulling everyone's data into one place. My Federated Split Learning framework,
-          published at IEEE AAIML 2026, cuts hardware use on edge devices by up to 58% and their
-          training time by up to 60%. I also build applied LLM, speech and NLP tools.
+          I build software end to end in Python: backend services and web apps, data and
+          processing pipelines, and the systems around machine learning models. As a research
+          assistant I designed and built a distributed training framework, Federated Split Learning,
+          that cuts hardware use on edge devices by up to 58% and training time by up to 60%
+          (IEEE AAIML 2026). Before that I shipped applied-AI tools as a junior software engineer.
         </p>
         <p class="hero-meta">Master of Applied Computing, Wilfrid Laurier University. Based in Ontario, Canada.</p>
         <div class="actions">
@@ -108,6 +110,77 @@
       </figure>
     </section>
 
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="block wrap" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <div class="block-body">
+        <ol class="timeline">
+          <li>
+            <p class="when">Sep 2024 to Apr 2026</p>
+            <h3>Research Assistant, Wilfrid Laurier University</h3>
+            <p class="where">Waterloo, Ontario. Distributed machine learning systems, supervised by Dr. Lilatul Ferdouse.</p>
+            <ul>
+              <li>Designed and implemented Federated Split Learning (FSL) in Python and TensorFlow: a distributed training system in which low-compute clients run the first layers of a model, offload the rest to an edge server, and send updates to a central aggregator.</li>
+              <li>Built the experiment harness around it, with configurable split points, three model and dataset pairs, and per-client accuracy and timing logged every round. It measured up to 58% less on-device hardware use and 60% less training time with no noticeable accuracy loss; published at IEEE AAIML 2026.</li>
+              <li>Built a 20-client heterogeneous test network and integrated FedProx, FedDyn and FedAdam into the split architecture to handle uneven client data.</li>
+              <li>Designed Split-DP, a differential privacy mechanism for FSL with a formal proof, and validated it by implementing a gradient inversion attack that reconstructs client data without it and fails with it. Also proved FSL's convergence.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Mar 2024 to Aug 2024</p>
+            <h3>Junior Software Engineer (Applied AI), Genuine Technology and Research Ltd.</h3>
+            <p class="where">Dhaka, Bangladesh</p>
+            <ul>
+              <li>Built an AI-generated text detection tool: a Streamlit app backed by two Falcon-7B models (zero-shot Binoculars method) that accepts pasted text, uploaded files or article URLs, extracts the article body from web pages, splits long inputs at sentence boundaries and scores each part.</li>
+              <li>Built a browser-automation agent with Selenium and PyAutoGUI that reads each post in a LinkedIn feed, asks Mixtral-8x7B-Instruct through the Hugging Face Inference API to choose a reaction, validates the model's answer with a safe default, and applies the reaction in the browser.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3 class="sub">Education</h3>
+        <dl class="edu">
+          <div>
+            <dt>Master of Applied Computing</dt>
+            <dd>Wilfrid Laurier University, Waterloo. Graduated April 2026.</dd>
+          </div>
+          <div>
+            <dt>Bachelor of Science in Computer Science and Engineering</dt>
+            <dd>BRAC University, Dhaka. Graduated January 2024.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (summary) ============ -->
+    <section class="block wrap" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Selected projects</h2>
+      <div class="block-body">
+        <ul class="teaser-list">
+          <li>
+            <h3><a href="projects.html#federated-split-learning-framework">Federated Split Learning framework</a></h3>
+            <p class="tech">Python, TensorFlow</p>
+            <p>A distributed training system that splits each model between client and edge server, with configurable split points and a benchmarking harness that logs accuracy and timing per client, per round.</p>
+          </li>
+          <li>
+            <h3><a href="projects.html#ai-generated-text-detector">AI-generated text detector</a></h3>
+            <p class="tech">Python, PyTorch, Hugging Face Transformers, Streamlit</p>
+            <p>A web tool built at work that takes text, files or article URLs, extracts and chunks the content, and scores it with two Falcon-7B models.</p>
+          </li>
+          <li>
+            <h3><a href="projects.html#bangla-speech-to-text-pipeline">Bangla speech-to-text pipeline</a></h3>
+            <p class="tech">Python, faster-whisper, ReportLab</p>
+            <p>A resumable batch pipeline that turned 3.4 hours of audio into bilingual PDF transcripts on a CPU, made 6.8&times; faster by profiling and batching inference.</p>
+          </li>
+          <li>
+            <h3><a href="projects.html#food-hall-management-system">Food hall management system</a></h3>
+            <p class="tech">Python, Django, SQLite, Bootstrap</p>
+            <p>A team-built web app with separate customer, merchant and admin roles, covering menus, cart, checkout and order tracking.</p>
+          </li>
+        </ul>
+        <p class="more"><a href="projects.html">See all projects &rarr;</a></p>
+      </div>
+    </section>
+
     <!-- ============ RESEARCH (summary) ============ -->
     <section class="block wrap" id="research" aria-labelledby="research-h">
       <h2 id="research-h">Research</h2>
@@ -128,88 +201,18 @@
       </div>
     </section>
 
-    <!-- ============ PROJECTS (summary) ============ -->
-    <section class="block wrap" id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
-      <div class="block-body">
-        <ul class="teaser-list">
-          <li>
-            <h3><a href="projects.html#gradient-inversion-attack-on-federated-learning">Gradient inversion attack on Federated Learning</a></h3>
-            <p class="tech">Python, TensorFlow, PyTorch</p>
-            <p>Reconstructs a client's training images from the gradients it shares; the threat model behind Split-DP.</p>
-          </li>
-          <li>
-            <h3><a href="projects.html#ai-generated-text-detector">AI-generated text detector</a></h3>
-            <p class="tech">Python, PyTorch, Hugging Face Transformers, Streamlit</p>
-            <p>Zero-shot detection of machine-written text with the Binoculars method and a pair of Falcon-7B models.</p>
-          </li>
-          <li>
-            <h3><a href="projects.html#bangla-speech-to-text-pipeline">Bangla speech-to-text pipeline</a></h3>
-            <p class="tech">Python, faster-whisper, ReportLab</p>
-            <p>Transcribed 3.4 hours of Bangla speech on a CPU, 6.8&times; faster with batched Whisper large-v3 inference.</p>
-          </li>
-          <li>
-            <h3><a href="projects.html#local-rag-chatbot">Local RAG chatbot</a></h3>
-            <p class="tech">Python, LlamaIndex, llama.cpp</p>
-            <p>Answers questions about your own documents with a quantized Mistral-7B running entirely on your own GPU.</p>
-          </li>
-        </ul>
-        <p class="more"><a href="projects.html">See all technical projects &rarr;</a></p>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="block wrap" id="experience" aria-labelledby="experience-h">
-      <h2 id="experience-h">Experience</h2>
-      <div class="block-body">
-        <ol class="timeline">
-          <li>
-            <p class="when">Sep 2024 to Apr 2026</p>
-            <h3>Research Assistant, Wilfrid Laurier University</h3>
-            <p class="where">Waterloo, Ontario. Distributed machine learning research, supervised by Dr. Lilatul Ferdouse.</p>
-            <ul>
-              <li>Designed and built Federated Split Learning, which lets low-compute edge devices offload the heaviest layers of a CNN to an edge server while still taking part in federated training.</li>
-              <li>Cut on-device hardware usage by up to 58% and training time by up to 60% without a noticeable loss in accuracy; published at IEEE AAIML 2026.</li>
-              <li>Developed Split-DP, a lightweight differential privacy mechanism for FSL with a formal privacy proof, and showed that gradient inversion attacks fail against it.</li>
-              <li>Proved FSL's convergence and extended it to non-IID client data on a large-scale heterogeneous testbed.</li>
-            </ul>
-          </li>
-          <li>
-            <p class="when">Mar 2024 to Aug 2024</p>
-            <h3>Junior Software Engineer (Applied AI), Genuine Technology and Research Ltd.</h3>
-            <p class="where">Dhaka, Bangladesh</p>
-            <ul>
-              <li>Built an AI-generated text detector using the zero-shot Binoculars method with a pair of Falcon-7B models, accepting text, files and article URLs through a Streamlit app.</li>
-              <li>Built an autonomous LinkedIn agent that uses Mixtral-8x7B-Instruct to choose a reaction for each post in the feed and applies it in the browser.</li>
-            </ul>
-          </li>
-        </ol>
-
-        <h3 class="sub">Education</h3>
-        <dl class="edu">
-          <div>
-            <dt>Master of Applied Computing</dt>
-            <dd>Wilfrid Laurier University, Waterloo. Graduated April 2026.</dd>
-          </div>
-          <div>
-            <dt>Bachelor of Science in Computer Science and Engineering</dt>
-            <dd>BRAC University, Dhaka. Graduated January 2024.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
     <!-- ============ SKILLS ============ -->
     <section class="block wrap" id="skills" aria-labelledby="skills-h">
       <h2 id="skills-h">Skills</h2>
       <div class="block-body">
         <dl class="skills">
           <div><dt>Languages</dt><dd>Python, C++, C, SQL</dd></div>
-          <div><dt>Machine learning and AI</dt><dd>TensorFlow, Keras, PyTorch, scikit-learn, Hugging Face Transformers, LangChain, LlamaIndex, llama.cpp, Whisper, CNNs, RNNs (LSTM, GRU), LLMs, RAG</dd></div>
-          <div><dt>Distributed and private ML</dt><dd>Federated Learning, Split Learning, Differential Privacy, FedProx, FedDyn, FedAdam, PySpark (MLlib)</dd></div>
-          <div><dt>Backend and data</dt><dd>FastAPI, Flask, Streamlit, REST APIs, PostgreSQL, SQLAlchemy, pandas, Selenium, BeautifulSoup</dd></div>
+          <div><dt>Backend and web</dt><dd>FastAPI, Flask, Django, REST APIs, Streamlit</dd></div>
+          <div><dt>Data and storage</dt><dd>PostgreSQL, SQLite, SQLAlchemy, pandas, PySpark, Selenium, BeautifulSoup</dd></div>
           <div><dt>Cloud and tools</dt><dd>Google Cloud Platform, Docker, Git, Git LFS, GitHub CI/CD, Ollama</dd></div>
           <div><dt>Practices</dt><dd>Object-oriented design, data structures and algorithms, system design, testing and debugging, Agile</dd></div>
+          <div><dt>Machine learning and AI</dt><dd>TensorFlow, Keras, PyTorch, scikit-learn, Hugging Face Transformers, LangChain, LlamaIndex, llama.cpp, Whisper, LLMs, RAG</dd></div>
+          <div><dt>Distributed and private ML</dt><dd>Federated Learning, Split Learning, Differential Privacy, FedProx, FedDyn, FedAdam, Spark MLlib</dd></div>
         </dl>
       </div>
     </section>
@@ -219,7 +222,7 @@
       <h2 id="contact-h">Contact</h2>
       <div class="block-body">
         <p class="contact-line">
-          I'm open to machine learning and software engineering roles. The fastest way to reach me is
+          I'm looking for software engineering roles, including backend and ML-focused positions. The fastest way to reach me is
           <a href="mailto:habibur8rahaman@gmail.com">habibur8rahaman@gmail.com</a>.
         </p>
         <ul class="social">

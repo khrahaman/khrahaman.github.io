@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical Projects | Kazi Habibur Rahaman</title>
-  <meta name="description" content="Technical projects by Kazi Habibur Rahaman: federated and split learning, gradient inversion, LLM tools, speech-to-text, NLP and data engineering.">
-  <meta property="og:title" content="Technical Projects | Kazi Habibur Rahaman">
-  <meta property="og:description" content="Technical projects by Kazi Habibur Rahaman: federated and split learning, gradient inversion, LLM tools, speech-to-text, NLP and data engineering.">
+  <title>Projects | Kazi Habibur Rahaman</title>
+  <meta name="description" content="Software engineering projects by Kazi Habibur Rahaman: web apps and APIs, data pipelines, applied AI tools and distributed ML systems.">
+  <meta property="og:title" content="Projects | Kazi Habibur Rahaman">
+  <meta property="og:description" content="Software engineering projects by Kazi Habibur Rahaman: web apps and APIs, data pipelines, applied AI tools and distributed ML systems.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,9 @@
       <a class="nav-name" href="index.html">K. H. Rahaman</a>
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
         <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="research.html">Research</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -33,43 +33,203 @@
   <main id="main">
     <section class="page-intro wrap">
       <p class="crumb"><a href="index.html">Home</a> / Projects</p>
-      <h1>Technical projects</h1>
+      <h1>Projects</h1>
       <p class="lede">
-        Every project below links to its code. They're grouped by area; open "How it works" on any of
-        them for the technical details.
+        Software I've designed and built, from web apps and APIs to data pipelines and distributed
+        training systems. Each write-up says what the system does, how it's put together and what it
+        achieved; open "How it's built" for the implementation details. Every project links to its code.
       </p>
       <nav class="jump" aria-label="Project areas">
-        <a href="#distributed-and-privacy-preserving-ml">Distributed and privacy-preserving ML</a>
-        <a href="#llms-speech-and-applied-ai">LLMs, speech and applied AI</a>
+        <a href="#applied-ai-products-and-pipelines">Applied AI products and pipelines</a>
+        <a href="#web-and-backend-applications">Web and backend applications</a>
+        <a href="#distributed-and-privacy-preserving-ml">Distributed ML systems</a>
         <a href="#data-engineering-and-nlp">Data engineering and NLP</a>
-        <a href="#smaller-projects">Smaller projects</a>
       </nav>
     </section>
 
-    <section class="block wrap" id="distributed-and-privacy-preserving-ml" aria-labelledby="distributed-and-privacy-preserving-ml-h">
-      <h2 id="distributed-and-privacy-preserving-ml-h">Distributed and privacy-preserving ML</h2>
+    <!-- ============ APPLIED AI ============ -->
+    <section class="block wrap" id="applied-ai-products-and-pipelines" aria-labelledby="applied-ai-h">
+      <h2 id="applied-ai-h">Applied AI products and pipelines</h2>
       <div class="block-body">
+
+        <article class="proj" id="ai-generated-text-detector">
+          <h3>AI-generated text detector</h3>
+          <p class="tech">Python, PyTorch, Hugging Face Transformers, Streamlit, BeautifulSoup</p>
+          <p>
+            Built at Genuine Technology and Research. A web tool that estimates whether a piece of writing
+            was produced by an AI model. Users can paste text, upload a file or give the URL of an article;
+            the app turns all three into clean text, splits it into parts and scores each part. It needs no
+            training data of its own, because it uses the zero-shot <strong>Binoculars</strong> method.
+          </p>
+          <ul class="results">
+            <li>Three input paths (text, file, URL) feed one shared extraction and scoring pipeline.</li>
+            <li>Two decision thresholds let the user favour overall accuracy or a low false-positive rate, so human writing is rarely flagged by mistake.</li>
+          </ul>
+          <details>
+            <summary>How it's built</summary>
+            <ul>
+              <li>Loads two models, Falcon-7B and Falcon-7B-Instruct. The score divides how surprising the text is to one model by how surprising one model finds the other's predictions; machine-written text scores noticeably lower than human writing.</li>
+              <li>For URLs, strips navigation, ads and boilerplate with Readability and BeautifulSoup to keep only the article body.</li>
+              <li>Splits long inputs at sentence boundaries into chunks of about 250 words so each fits the models' context, and reports a score per chunk in a Streamlit interface.</li>
+            </ul>
+          </details>
+          <p class="links"><a href="https://github.com/khrahaman/AI_Content_Detector">GitHub</a></p>
+        </article>
+
+        <article class="proj" id="bangla-speech-to-text-pipeline">
+          <h3>Bangla speech-to-text pipeline</h3>
+          <p class="tech">Python, faster-whisper (Whisper large-v3), ReportLab</p>
+          <p>
+            A batch processing pipeline that turned about 3.4 hours of recorded Bangla speeches from a
+            day-long conference into clean Bangla and English transcripts and summaries, delivered as PDFs.
+            It had to run on an ordinary CPU, so I benchmarked the options before building it and then
+            tuned it for throughput.
+          </p>
+          <ul class="results">
+            <li>Batched inference made transcription about <strong>6.8&times; faster</strong>: 295 seconds instead of 2,022 for the same test clip.</li>
+            <li>Long runs resume where they left off after an interruption instead of starting over.</li>
+          </ul>
+          <details>
+            <summary>How it's built</summary>
+            <ul>
+              <li>Benchmarked several setups first: the medium Whisper model produced text in the wrong script, the GPU ran out of memory with the large model, and large-v3-turbo was slower than batched large-v3. Whisper large-v3 with int8 quantization on CPU gave the best balance.</li>
+              <li>Uses batched inference (batch size 8, beam search) with voice-activity detection to skip silence, and fixes the language to Bangla instead of auto-detecting it.</li>
+              <li>A post-processing stage cleans the output automatically: it collapses words the model repeated in loops, drops garbled or near-empty segments and groups lines into paragraphs.</li>
+              <li>Generates bilingual transcript and summary PDFs with ReportLab, embedding a font that renders Bangla script correctly.</li>
+            </ul>
+          </details>
+          <p class="links"><a href="https://github.com/khrahaman/Video_to_Transcript_Converter_-Bangla_Language-">GitHub</a></p>
+        </article>
+
+        <article class="proj" id="autonomous-linkedin-reaction-agent">
+          <h3>Autonomous LinkedIn reaction agent</h3>
+          <p class="tech">Python, Selenium, PyAutoGUI, Hugging Face Inference API (Mixtral-8x7B-Instruct)</p>
+          <p>
+            Built at Genuine Technology and Research. A browser-automation agent that works through a
+            LinkedIn feed, sends each post's text to an LLM to choose a reaction (Like, Celebrate, Support,
+            Love, Insightful or Funny) and applies it in the browser, combining web automation, on-screen
+            image matching and an external API in one loop.
+          </p>
+          <details>
+            <summary>How it's built</summary>
+            <ul>
+              <li>Signs in and collects post links from the feed with Selenium, then opens each post and extracts its text.</li>
+              <li>Calls Mixtral-8x7B-Instruct through the Hugging Face Inference API and parses the answer defensively, falling back to Like when the response isn't a valid reaction.</li>
+              <li>Applies Like through Selenium and the other reactions in the hover menu through on-screen image matching with PyAutoGUI.</li>
+              <li>Includes a prototype review step that asks the model to check its choice against the post's three most common existing reactions.</li>
+            </ul>
+          </details>
+          <p class="links"><a href="https://github.com/khrahaman/Autonomous_Linkedin_Agent">GitHub</a></p>
+        </article>
+
+        <article class="proj" id="local-rag-chatbot">
+          <h3>Local RAG chatbot</h3>
+          <p class="tech">Python, LlamaIndex, llama.cpp, LangChain, Hugging Face</p>
+          <p>
+            A question-answering pipeline over your own documents that runs entirely on local hardware, so
+            no data goes to an outside API. It covers the full retrieval-augmented generation flow:
+            loading and chunking documents, building an embedding index, retrieving relevant passages and
+            generating an answer with an open-source model.
+          </p>
+          <ul class="results">
+            <li>Generates about <strong>33 tokens per second</strong> on a single GPU with a 4-bit quantized 7B model.</li>
+          </ul>
+          <details>
+            <summary>How it's built</summary>
+            <ul>
+              <li>Runs quantized GGUF models through llama.cpp with every layer offloaded to the GPU; the updated version lets you switch between Mistral-7B-Instruct, Phi-3 mini and Gemma 7B.</li>
+              <li>Loads documents (including Word and PDF files), splits them into 256-token chunks and embeds them with the gte-large model into a LlamaIndex vector index.</li>
+              <li>Retrieves the most relevant chunks for each question and passes them to the model with a low temperature so answers stay grounded in the source.</li>
+            </ul>
+          </details>
+          <p class="links"><a href="https://github.com/khrahaman/RAG_Chatbot">GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ WEB AND BACKEND ============ -->
+    <section class="block wrap" id="web-and-backend-applications" aria-labelledby="web-h">
+      <h2 id="web-h">Web and backend applications</h2>
+      <div class="block-body">
+
+        <article class="proj" id="food-hall-management-system">
+          <h3>Food hall management system</h3>
+          <p class="tech">Python, Django, SQLite, HTML, Bootstrap, JavaScript</p>
+          <p>
+            A team-built web application for a food hall with several stalls. Customers browse each stall's
+            menu, add items to a cart and check out with their table number; merchants track and update
+            their orders; administrators add new stores and create accounts.
+          </p>
+          <details>
+            <summary>How it's built</summary>
+            <ul>
+              <li>Relational data model in the Django ORM: stores, products, carts, orders (with table number, order status, payment status and timestamps) and per-merchant discounts.</li>
+              <li>Role-based access control: a custom view decorator checks the user's Django group, so customer, merchant and admin pages are kept separate, with a separate admin login and panel.</li>
+              <li>Server-rendered pages with Django templates and Bootstrap for the menu, cart, checkout, payment and order-status screens.</li>
+            </ul>
+          </details>
+          <p class="links"><a href="https://github.com/khrahaman/food_hall_management_system">GitHub</a></p>
+        </article>
+
+        <article class="proj" id="llm-api-with-usage-credits">
+          <h3>LLM API with usage credits</h3>
+          <p class="tech">Python, FastAPI, Ollama</p>
+          <p>
+            A small prototype of metered API access to a language model. A FastAPI service puts a locally
+            running model (Phi, served by Ollama) behind a <code>/generate</code> endpoint. Each request must
+            carry an API key in a header; a FastAPI dependency checks the key and its remaining credits,
+            rejects the call with a 401 when they run out, and spends one credit per request. The key is
+            loaded from the environment rather than written into the code.
+          </p>
+          <p class="links"><a href="https://github.com/khrahaman/LLM_API">GitHub</a></p>
+        </article>
+
+        <article class="proj" id="code-queries">
+          <h3>Code Queries</h3>
+          <p class="tech">Python, Flask, SQLAlchemy, SQLite, Jinja</p>
+          <p>
+            A Flask web app for saving programming questions so they can be revisited later. It supports
+            creating, listing, editing, commenting on and deleting entries, with SQLAlchemy models stored in
+            SQLite and server-rendered Jinja templates.
+          </p>
+          <p class="links"><a href="https://github.com/khrahaman/Code_Queries">GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ DISTRIBUTED ML ============ -->
+    <section class="block wrap" id="distributed-and-privacy-preserving-ml" aria-labelledby="dist-h">
+      <h2 id="dist-h">Distributed ML systems</h2>
+      <div class="block-body">
+        <p class="section-intro">
+          The engineering side of my research. The findings themselves are on the
+          <a href="research.html">research page</a>.
+        </p>
 
         <article class="proj" id="federated-split-learning-framework">
           <h3>Federated Split Learning framework</h3>
           <p class="tech">Python, TensorFlow</p>
           <p>
-            The implementation behind the AAIML 2026 paper. It simulates an FL network where each client's
-            model is split at a chosen layer: the client part runs on the CPU (standing in for a weak device)
-            and the rest on the GPU (standing in for the edge server), trained jointly as one model.
+            The implementation behind my AAIML 2026 paper. It simulates a federated network in which each
+            client's model is split at a chosen layer: the client part runs on the CPU (standing in for a
+            weak device) and the rest on the GPU (standing in for the edge server), and a central server
+            combines every client's update into one shared model.
           </p>
+          <ul class="results">
+            <li>Measured up to <strong>58% less hardware use</strong> and <strong>60% less training time</strong> on edge devices, with no noticeable accuracy loss.</li>
+          </ul>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
               <li>Three model and dataset pairs: LeNet on CIFAR-10, AlexNet on Fashion-MNIST and ResNet-18 on MNIST, with data augmentation for the two larger models.</li>
-              <li>Configurable cut layers, including two ResNet-18 variants that split before or after the first residual block, to measure how much work can move off the device.</li>
+              <li>Configurable split points, including two ResNet-18 variants that split before or after the first residual block, to measure how much work can move off the device.</li>
               <li>One gradient tape covers both halves, so the client and server portions are updated together on every step.</li>
-              <li>Weighted Federated Averaging combines client updates, and per-client accuracy and training time are recorded every round.</li>
+              <li>Weighted Federated Averaging combines client updates, and per-client accuracy and training time are logged every round for benchmarking.</li>
             </ul>
           </details>
           <p class="links">
             <a href="https://github.com/khrahaman/Federated-Split-Learning">GitHub</a>
-            <a href="https://ieeexplore.ieee.org/document/11498179">Paper</a>
+            <a href="research.html#fsl-paper">Paper</a>
           </p>
         </article>
 
@@ -77,14 +237,14 @@
           <h3>Optimization algorithms for non-IID data in FSL</h3>
           <p class="tech">Python, TensorFlow</p>
           <p>
-            When each client's data looks very different, plain federated averaging drifts. This project tests
-            whether well-known fixes for that problem still work once the model is split between device and edge
-            server, which is the "uneven data" part of my thesis.
+            When each client's data looks very different, plain federated averaging drifts. This project
+            builds a deliberately uneven test network and checks whether well-known fixes still work once
+            the model is split between device and edge server.
           </p>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
-              <li>Builds a deliberately skewed 20-client network from Fashion-MNIST: 4 "generalist" clients get a balanced sample of all 10 classes, and 16 "specialist" clients each get 1,000 images from only two classes.</li>
+              <li>Builds a skewed 20-client network from Fashion-MNIST: 4 "generalist" clients get a balanced sample of all 10 classes, and 16 "specialist" clients each get 1,000 images from only two classes.</li>
               <li>Implements <strong>FedProx</strong> (a proximal penalty that keeps local models near the global one), <strong>FedDyn</strong> (a dynamic regularizer using each client's history) and <strong>FedAdam</strong> (an Adam optimizer on the server) on top of the split model.</li>
               <li>Samples a fraction of clients each round and aggregates their weight changes, weighted by sample count.</li>
             </ul>
@@ -96,9 +256,9 @@
           <h3>Gradient inversion attack on Federated Learning</h3>
           <p class="tech">Python, TensorFlow, PyTorch</p>
           <p>
-            FL is often described as private because clients share only model updates, never data. This project
-            shows why that isn't enough: from the shared gradients alone, it reconstructs the images a client
-            trained on. It served as the threat model for Split-DP in my thesis.
+            A security test for federated learning. FL is often described as private because clients share
+            only model updates, never data; this attack reconstructs the images a client trained on from the
+            shared gradients alone. I used it to verify that my Split-DP privacy mechanism actually works.
           </p>
           <figure class="shot">
             <img src="images/gradient-inversion.png" width="1111" height="367" loading="lazy"
@@ -106,10 +266,10 @@
             <figcaption>Top: a client's real training images. Bottom: what the attack rebuilt from the client's gradients alone.</figcaption>
           </figure>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
               <li>Runs an FL simulation, captures the gradients a client sends, then starts from random noise and optimizes dummy images until their gradients match the captured ones.</li>
-              <li>Adapts the InverseFed method to TensorFlow, using total-variation regularization to keep reconstructions smooth and multiple random restarts to escape poor local minima.</li>
+              <li>Ports the InverseFed method to TensorFlow, using total-variation regularization to keep reconstructions smooth and multiple random restarts to escape poor local minima.</li>
               <li>Attacks both a single client's gradients and gradients aggregated across clients, on LeNet with CIFAR-10 and MNIST, with a PyTorch version for comparison.</li>
             </ul>
           </details>
@@ -120,14 +280,15 @@
           <h3>Federated intrusion detection for IoT networks</h3>
           <p class="tech">Python, TensorFlow, scikit-learn, imbalanced-learn</p>
           <p>
-            Trains an attack detector across several IoT devices without pooling their network logs. The hard part
-            is that each device type records different features, so their data can't simply be averaged together.
+            Trains an attack detector across several IoT devices without pooling their network logs. The
+            hard part was data integration: each device type records different features, so their data
+            can't simply be combined.
           </p>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
               <li>Uses the TON_IoT dataset, whose sensor logs (fridge, thermostat, GPS tracker and others) each have their own columns.</li>
-              <li>Preprocessing builds one global feature space across all devices, fills missing features, label-encodes categories and fits a shared scaler, so every client's model has the same input shape.</li>
+              <li>A preprocessing stage builds one global feature space across all devices, fills missing features, label-encodes categories and fits a shared scaler, so every client's model has the same input shape.</li>
               <li>Each client trains a GRU or LSTM classifier on attack versus normal traffic, with oversampling of the rare attack class, light noise augmentation, learning-rate decay and early stopping.</li>
               <li>Client models are combined with sample-weighted Federated Averaging and evaluated on accuracy and AUC.</li>
             </ul>
@@ -139,11 +300,11 @@
           <h3>Federated Learning from scratch</h3>
           <p class="tech">Python, TensorFlow</p>
           <p>
-            A clear, minimal FL implementation I wrote to show how the process works end to end, and the
-            starting point for FSL.
+            A clear, minimal federated learning implementation with separate client and server modules,
+            written to show the process end to end. It became the starting point for FSL.
           </p>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
               <li>Splits CIFAR-10 evenly across 5 clients; the server shares a global model, each client trains it locally, and the server averages the results each round.</li>
               <li>Supports LeNet, AlexNet and ResNet, and tracks global test accuracy round by round.</li>
@@ -155,111 +316,27 @@
       </div>
     </section>
 
-    <section class="block wrap" id="llms-speech-and-applied-ai" aria-labelledby="llms-speech-and-applied-ai-h">
-      <h2 id="llms-speech-and-applied-ai-h">LLMs, speech and applied AI</h2>
-      <div class="block-body">
-
-        <article class="proj" id="ai-generated-text-detector">
-          <h3>AI-generated text detector</h3>
-          <p class="tech">Python, PyTorch, Hugging Face Transformers, Streamlit</p>
-          <p>
-            Built at Genuine Technology and Research. It estimates whether a piece of writing was produced by an
-            AI model, without needing to be trained on examples of AI text. You can paste text, upload a file or
-            give it the URL of an article.
-          </p>
-          <details>
-            <summary>How it works</summary>
-            <ul>
-              <li>Implements the zero-shot <strong>Binoculars</strong> method with two models, Falcon-7B and Falcon-7B-Instruct: the score divides how surprising the text is to one model by how surprising one model finds the other's predictions. Machine-written text gets a noticeably lower score than human writing.</li>
-              <li>Two thresholds let the user favour overall accuracy or a low false-positive rate, so human writing is rarely flagged by mistake.</li>
-              <li>For URLs it strips navigation, ads and boilerplate with Readability and BeautifulSoup to keep only the article text.</li>
-              <li>Long inputs are split at sentence boundaries into chunks of about 250 words, each scored separately in a Streamlit interface.</li>
-            </ul>
-          </details>
-          <p class="links"><a href="https://github.com/khrahaman/AI_Content_Detector">GitHub</a></p>
-        </article>
-
-        <article class="proj" id="bangla-speech-to-text-pipeline">
-          <h3>Bangla speech-to-text pipeline</h3>
-          <p class="tech">Python, faster-whisper (Whisper large-v3), ReportLab</p>
-          <p>
-            Turned about 3.4 hours of recorded Bangla speeches from a day-long conference into clean,
-            readable transcripts, with Bangla and English versions and summaries delivered as PDFs, all on
-            an ordinary CPU.
-          </p>
-          <ul class="results">
-            <li>Batched inference made transcription about <strong>6.8× faster</strong>: 295 seconds instead of 2,022 for the same test clip.</li>
-          </ul>
-          <details>
-            <summary>How it works</summary>
-            <ul>
-              <li>Benchmarked several setups first: the medium Whisper model produced text in the wrong script, the GPU ran out of memory with the large model, and large-v3-turbo was slower than batched large-v3. Whisper large-v3 with int8 quantization on CPU gave the best balance.</li>
-              <li>Switched to batched inference (batch size 8, beam search) with voice-activity detection to skip silence, and fixed the language to Bangla instead of auto-detecting it.</li>
-              <li>Cleaned the output automatically: collapsed words the model repeated in loops, dropped garbled or near-empty segments and grouped lines into paragraphs.</li>
-              <li>Generated bilingual transcript and summary PDFs with ReportLab, embedding a font that renders Bangla script correctly. Resumes where it left off if a long run is interrupted.</li>
-            </ul>
-          </details>
-          <p class="links"><a href="https://github.com/khrahaman/Video_to_Transcript_Converter_-Bangla_Language-">GitHub</a></p>
-        </article>
-
-        <article class="proj" id="autonomous-linkedin-reaction-agent">
-          <h3>Autonomous LinkedIn reaction agent</h3>
-          <p class="tech">Python, Selenium, PyAutoGUI, Mixtral-8x7B-Instruct</p>
-          <p>
-            Built at Genuine Technology and Research. An agent that reads posts in a LinkedIn feed and reacts to each one
-            the way a person would, choosing between Like, Celebrate, Support, Love, Insightful and Funny.
-          </p>
-          <details>
-            <summary>How it works</summary>
-            <ul>
-              <li>Signs in and collects post links from the feed with Selenium, then opens each post and extracts its text.</li>
-              <li>Prompts Mixtral-8x7B-Instruct through the Hugging Face Inference API to choose the most fitting reaction, and parses the answer safely, defaulting to Like.</li>
-              <li>Applies the reaction in the browser, using Selenium for Like and on-screen image matching with PyAutoGUI for the other reactions in the hover menu.</li>
-              <li>Includes a prototype critique step that asks the model to check its choice against the post's three most common existing reactions.</li>
-            </ul>
-          </details>
-          <p class="links"><a href="https://github.com/khrahaman/Autonomous_Linkedin_Agent">GitHub</a></p>
-        </article>
-
-        <article class="proj" id="local-rag-chatbot">
-          <h3>Local RAG chatbot</h3>
-          <p class="tech">Python, LlamaIndex, llama.cpp, LangChain, Hugging Face</p>
-          <p>
-            A chatbot that answers questions about your own documents with an open-source model running on your own
-            GPU, so nothing is sent to an outside API.
-          </p>
-          <details>
-            <summary>How it works</summary>
-            <ul>
-              <li>Runs Mistral-7B-Instruct, quantized to 4 bits (GGUF), through llama.cpp with every layer offloaded to the GPU; it generates about 33 tokens per second.</li>
-              <li>Loads documents (including Word files), splits them into 256-token chunks and embeds them with the gte-large model into a LlamaIndex vector index.</li>
-              <li>Retrieves the most relevant chunks for each question and passes them to the model with a low temperature so answers stay grounded in the source.</li>
-            </ul>
-          </details>
-          <p class="links"><a href="https://github.com/khrahaman/chatbot">GitHub</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="block wrap" id="data-engineering-and-nlp" aria-labelledby="data-engineering-and-nlp-h">
-      <h2 id="data-engineering-and-nlp-h">Data engineering and NLP</h2>
+    <!-- ============ DATA ENGINEERING ============ -->
+    <section class="block wrap" id="data-engineering-and-nlp" aria-labelledby="data-h">
+      <h2 id="data-h">Data engineering and NLP</h2>
       <div class="block-body">
 
         <article class="proj" id="tourist-review-sentiment-analysis">
-          <h3>Tourist review sentiment analysis</h3>
+          <h3>Tourist review scraper and sentiment analysis</h3>
           <p class="tech">Python, Selenium, BeautifulSoup, pandas, Keras, NLTK</p>
           <p>
-            Collected every TripAdvisor review of the main tourist attractions in Bangladesh and measured how
-            visitors feel about each place, using sentiment models trained on a much larger set of reviews.
+            A two-part system: a web crawler that collected every TripAdvisor review of the main tourist
+            attractions in Bangladesh, and sentiment models, trained on a much larger set of reviews, that
+            then scored how visitors feel about each place.
           </p>
           <ul class="results">
-            <li><strong>27,327 reviews</strong> from <strong>179 attractions</strong>, each with a 1–5 star rating, title and text.</li>
+            <li>Collected <strong>27,327 reviews</strong> from <strong>179 attractions</strong>, each with a 1–5 star rating, title and text.</li>
             <li>CNN and LSTM classifiers reached <strong>94.1%</strong> and <strong>94.8%</strong> test accuracy on about 1M hotel reviews.</li>
           </ul>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
-              <li>The scraper crawls the country's attraction listings, keeps attractions with more than five reviews, and follows each one's review pages to the end, saving the results with pandas.</li>
+              <li>The crawler walks the country's attraction listings, keeps attractions with more than five reviews, and follows each one's review pages to the end, saving the results with pandas.</li>
               <li>Text is cleaned (HTML, punctuation, numbers, single letters and stop words removed), tokenized and padded to 100 tokens.</li>
               <li>Models use frozen 100-dimensional GloVe word embeddings, compared across a simple dense network, a 1D CNN (128 filters) and an LSTM (128 units).</li>
               <li>The trained models then score every scraped attraction review on a 0–10 sentiment scale.</li>
@@ -275,39 +352,23 @@
           <h3>Parallel book recommendation system</h3>
           <p class="tech">Python, PySpark, Spark MLlib, scikit-learn</p>
           <p>
-            A team course project on recommending books at scale. It shows how much a simple recommender slows
-            down on a large dataset, then speeds up the lookup step by spreading it across Spark workers.
+            A team course project on serving recommendations at scale. It measures how much a simple
+            recommender slows down on a large dataset, then speeds up the lookup step by spreading it
+            across Spark workers.
           </p>
+          <ul class="results">
+            <li>Our report measured up to a <strong>75% reduction</strong> in lookup time with the parallel version.</li>
+          </ul>
           <details>
-            <summary>How it works</summary>
+            <summary>How it's built</summary>
             <ul>
               <li>Uses the Book-Crossing dataset of user ratings. A nearest-neighbours baseline with cosine similarity shows the cost of the naive approach.</li>
               <li>Trains an ALS (alternating least squares) collaborative-filtering model in Spark MLlib, after cleaning ratings and indexing users and books consistently.</li>
-              <li>The parallel lookup broadcasts the user's factor vector to every worker and scores item partitions in parallel with a dot-product function, then compares completion time across partition counts. Our report measured up to a 75% reduction in lookup time.</li>
+              <li>The parallel lookup broadcasts the user's factor vector to every worker and scores item partitions in parallel with a dot-product function, then compares completion time across partition counts.</li>
             </ul>
           </details>
           <p class="links"><a href="https://github.com/khrahaman/Parallel-Recommendation-System">GitHub</a></p>
         </article>
-      </div>
-    </section>
-
-    <section class="block wrap" id="smaller-projects" aria-labelledby="smaller-projects-h">
-      <h2 id="smaller-projects-h">Smaller projects</h2>
-      <div class="block-body">
-        <ul class="mini-list">
-          <li>
-            <a href="https://github.com/khrahaman/LLM_API">LLM API with usage credits</a>.
-            A FastAPI service that serves a local model through Ollama, protected by API keys that each carry a limited number of requests.
-          </li>
-          <li>
-            <a href="https://github.com/khrahaman/food_hall_management_system">Food hall management system</a>.
-            A team-built Django site where customers order from several food stalls, merchants track orders and admins add new stores.
-          </li>
-          <li>
-            <a href="https://github.com/khrahaman/Code_Queries">Code Queries</a>.
-            A Flask and SQLAlchemy app for saving, editing and commenting on programming questions.
-          </li>
-        </ul>
       </div>
     </section>
   </main>
